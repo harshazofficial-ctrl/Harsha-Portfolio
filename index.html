@@ -300,11 +300,11 @@ const work=[
 ["Friends · Maanu","Previs · Demo","Online",1,"A previsualization and a demo.","Tests of AI filmmaking for productions.","#140a0e","#3a1a22",[["Watch Friends","https://youtu.be/_bVwnQ9bkCI"],["Watch Maanu","https://youtu.be/LacWfUS48I4"]],"img/friends.jpg"]
 ];
 const lk=l=>l.map(x=>`<button type="button" class="pl" data-vid="${x[1]}" data-t="${x[0]}">▶ ${x[0]}</button>`).join('');
-document.getElementById('works').innerHTML=work.map(w=>`<details class="c"><summary><div class="thumb" style="background:${w[9]?`url(${w[9]}) center/cover,`:''}linear-gradient(135deg,${w[6]},${w[7]})">${w[8].length?`<button type="button" class="play" data-vid="${w[8][0][1]}" data-t="${w[0]}" aria-label="Play ${w[0]}"></button>`:''}</div><small>${w[1]}</small><h3>${w[0]}</h3><p class="one">${w[4]}</p><span class="st${w[3]?' ok':''}">${w[2]}${w[8].length?' · Press to play':''}</span></summary><div class="more">${w[5]?`<p>${w[5]}</p>`:''}${w[8].length?`<div class="proof"><b>Watch</b>${lk(w[8])}</div>`:proof}</div></details>`).join('');
+(e=>e.dataset.static?{}:e)(document.getElementById('works')).innerHTML=work.map(w=>`<details class="c"><summary><div class="thumb" style="background:${w[9]?`url(${w[9]}) center/cover,`:''}linear-gradient(135deg,${w[6]},${w[7]})">${w[8].length?`<button type="button" class="play" data-vid="${w[8][0][1]}" data-t="${w[0]}" aria-label="Play ${w[0]}"></button>`:''}</div><small>${w[1]}</small><h3>${w[0]}</h3><p class="one">${w[4]}</p><span class="st${w[3]?' ok':''}">${w[2]}${w[8].length?' · Press to play':''}</span></summary><div class="more">${w[5]?`<p>${w[5]}</p>`:''}${w[8].length?`<div class="proof"><b>Watch</b>${lk(w[8])}</div>`:proof}</div></details>`).join('');
 const dev=[
 ["Suryaputra","Painterly 2.5D anime · In production","The story of Karna.","A Roy Studios original. A 60-second official trailer in painterly 2.5D animation, with hand-painted textures, bold linework and glowing energy effects, and the climax “The Curses Come Home” in cinematic photorealism with Telugu dialogue.","#3a0d16","#c0582e",[["Watch the anime trailer","https://youtu.be/5YY_W8QcDSw"]],"img/suryaputra-1.jpg",["img/suryaputra-1.jpg","img/suryaputra-2.jpg","img/suryaputra-3.jpg"]]
 ];
-document.getElementById('dev').innerHTML=dev.map(d=>{const v=d[6]||[];return `<details class="c"><summary><div class="thumb${d[7]?' img':''}" style="background:${d[7]?`url(${d[7]}) center/cover,`:''}linear-gradient(135deg,${d[4]},${d[5]})">${v.length?`<button type="button" class="play" data-vid="${v[0][1]}" data-t="${d[0]}" aria-label="Play ${d[0]}"></button>`:''}</div><small>${d[1]}</small><h3>${d[0]}</h3><p class="one">${d[2]}</p>${v.length?'<span class="st ok">Trailer out · Press to play</span>':''}</summary><div class="more"><p>${d[3]}</p>${d[8]?`<div class="gal" style="grid-template-columns:repeat(3,1fr)">${d[8].map(s=>`<img src="${s}" alt="${d[0]} anime still" loading="lazy">`).join('')}</div>`:''}${v.length?`<div class="proof"><b>Watch</b>${lk(v)}</div>`:'<div class="proof"><b>Proofs</b>Posters, teasers and links to add</div>'}</div></details>`}).join('');
+(e=>e.dataset.static?{}:e)(document.getElementById('dev')).innerHTML=dev.map(d=>{const v=d[6]||[];return `<details class="c"><summary><div class="thumb${d[7]?' img':''}" style="background:${d[7]?`url(${d[7]}) center/cover,`:''}linear-gradient(135deg,${d[4]},${d[5]})">${v.length?`<button type="button" class="play" data-vid="${v[0][1]}" data-t="${d[0]}" aria-label="Play ${d[0]}"></button>`:''}</div><small>${d[1]}</small><h3>${d[0]}</h3><p class="one">${d[2]}</p>${v.length?'<span class="st ok">Trailer out · Press to play</span>':''}</summary><div class="more"><p>${d[3]}</p>${d[8]?`<div class="gal" style="grid-template-columns:repeat(3,1fr)">${d[8].map(s=>`<img src="${s}" alt="${d[0]} anime still" loading="lazy">`).join('')}</div>`:''}${v.length?`<div class="proof"><b>Watch</b>${lk(v)}</div>`:'<div class="proof"><b>Proofs</b>Posters, teasers and links to add</div>'}</div></details>`}).join('');
 document.querySelectorAll('.way button').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent=t,1600)}));
 }
 </script>
@@ -381,5 +381,53 @@ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb()
 let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)step(dx<0?1:-1);x0=null});
 }
 </script>
+<style>
+#edbar{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px)}
+#edbar[hidden]{display:none}
+#edbar button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(244,237,230,.3);background:#1d0c13;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#edbar button.pri{background:var(--gold);color:#140a0e;border-color:var(--gold)}
+#edbar button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#edmsg{width:100%;text-align:right;font-size:13px;color:var(--ink);text-shadow:0 1px 6px #000}
+html.editing [contenteditable]{outline:1px dashed rgba(224,178,90,.55);outline-offset:2px;border-radius:3px;cursor:text}
+html.editing [contenteditable]:focus{outline:2px solid var(--gold);background:rgba(224,178,90,.08)}
+html.editing .play,html.editing .pl,html.editing [data-vid]{pointer-events:none}
+html.editing summary{cursor:default}
+</style>
+<div id="edbar" hidden><button type="button" id="edgo" class="pri">Edit page</button><button type="button" id="edcopy" hidden>Copy page HTML</button><button type="button" id="eddl" hidden>Download index.html</button><span id="edmsg" aria-live="polite"></span></div>
+<script>
+{
+const bar=document.getElementById('edbar'),go=document.getElementById('edgo'),cp=document.getElementById('edcopy'),dl=document.getElementById('eddl'),msg=document.getElementById('edmsg');
+const SEL='nav b,h1,h2,h3,p,small,li,.one,.st,.vis,figcaption,.chips span,.tags span,.hd>span,.way small,.slot b,.slot span,.fd span,.fd b';
+let editing=false;
+const show=()=>{bar.hidden=location.hash!=='#edit'&&!editing};
+show();addEventListener('hashchange',show);
+const set=v=>{editing=v;document.documentElement.classList.toggle('editing',v);
+ document.querySelectorAll(SEL).forEach(e=>{if(e.closest('#edbar,#vb,#lb,script,style'))return;if(v)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')});
+ if(v)document.querySelectorAll('details').forEach(d=>d.open=true);
+ go.textContent=v?'Done editing':'Edit page';cp.hidden=dl.hidden=!v;
+ msg.textContent=v?'Click any text to change it. Copy or download before you reload.':''};
+go.addEventListener('click',()=>set(!editing));
+document.addEventListener('click',e=>{if(editing&&e.target.closest('summary'))e.preventDefault()},true);
+document.addEventListener('keydown',e=>{if(editing&&e.target.closest&&e.target.closest('summary')&&(e.key===' '||e.key==='Enter')&&!e.target.isContentEditable)e.preventDefault()},true);
+const html=()=>{const d=document.documentElement.cloneNode(true);
+ d.classList.remove('editing');if(!d.getAttribute('class'))d.removeAttribute('class');
+ d.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+ d.querySelectorAll('.live,.onair').forEach(e=>e.remove());
+ d.querySelectorAll('[data-live]').forEach(e=>e.removeAttribute('data-live'));
+ d.querySelectorAll('.thumb.kb').forEach(e=>e.classList.remove('kb'));
+ d.querySelectorAll('details[open]').forEach(e=>e.removeAttribute('open'));
+ d.querySelectorAll('#works,#dev').forEach(e=>e.setAttribute('data-static','1'));
+ const b=d.querySelector('#edbar');if(b)b.hidden=true;
+ const m=d.querySelector('#edmsg');if(m)m.textContent='';
+ d.querySelectorAll('#edcopy,#eddl').forEach(e=>e.hidden=true);
+ const g=d.querySelector('#edgo');if(g)g.textContent='Edit page';
+ d.querySelectorAll('#lb img,#vb iframe,#vb video').forEach(e=>{e.removeAttribute('src')});
+ d.style.removeProperty('overflow');if(!d.getAttribute('style'))d.removeAttribute('style');
+ return '<!DOCTYPE html>\n'+d.outerHTML};
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(html());msg.textContent='Copied. Paste it to Claude, or replace index.html on GitHub.'}catch(e){msg.textContent='Copy was blocked here. Try Download, or use the live site.'}});
+dl.addEventListener('click',()=>{try{const u=URL.createObjectURL(new Blob([html()],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent='Downloaded index.html. If nothing downloaded, use Copy instead.'}catch(e){msg.textContent='Download was blocked here. Use Copy instead.'}});
+}
+</script>
+
 </body>
 </html>
