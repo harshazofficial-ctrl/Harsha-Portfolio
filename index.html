@@ -4,360 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harshavardhan Royal Gajula</title>
-<meta name="claude:search" content="A cinematic personal portfolio website for a film director, actor and AI filmmaker. It opens like a premiere: curtains part, the name lights up letter by letter over a rising sun, and the stage scene drifts with the mouse. Visitors slide through a film-reel of selected work, browse poster cards of upcoming films, follow his production process and contact him. Deep wine, ivory and crimson with gold light. Also called a director's showreel site or personal homepage.">
+<meta name="claude:search" content="A one-page personal portfolio for a film director, actor and AI filmmaker. Visitors scan short cards for his firsts, films, upcoming projects, journey, awards, process, company and contact, and tap any card to open more detail with space for proofs. Deep wine and ivory with gold light over a rising-sun stage scene. Also called a director's showreel site or personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#14080c;--deep:#0d0508;--wine:#24101a;--ink:#f4ede6;--mute:#b9a9ab;--line:rgba(244,237,230,.14);--acc:#c8283c;--gold:#e0b25a;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--bg:#14080c;--deep:#0d0508;--wine:#24101a;--card:#1d0c13;--ink:#f4ede6;--mute:#b9a9ab;--line:rgba(244,237,230,.13);--acc:#c8283c;--gold:#e0b25a;--ok:#8fd3a2;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
-h2{font-size:clamp(36px,5.4vw,64px)}h2 i{color:var(--gold)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+p{margin:0}
 a{color:inherit}
-.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(34px,5vw,60px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.kick{font-size:14px;color:var(--gold);margin:0 0 14px;font-weight:500}
-.lede{color:var(--mute);font-size:17px;max-width:58ch;margin:18px 0 0}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:clamp(28px,3.6vw,40px)}h2 i{color:var(--gold)}
+.hd span{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(13,5,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 18px;padding:2px max(5vw,16px);max-width:none;flex-wrap:wrap}
+nav b{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:500;margin-right:auto}
+nav b em{color:var(--gold)}
+nav div{display:flex;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px;font-size:14px;color:var(--mute)}
+nav a:hover{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--deep);isolation:isolate}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,5,8,.9) 0%,rgba(13,5,8,.55) 55%,rgba(13,5,8,.2))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:24px;align-items:center;padding-block:clamp(22px,3.5vw,40px)}
+.portrait{display:block;width:100%;max-width:190px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;justify-self:end;border-radius:12px;border:1px solid rgba(224,178,90,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hero h1{font-size:clamp(30px,4.6vw,58px);line-height:1}
+.hero h1 em{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;font-weight:500;padding:6px 13px;border-radius:99px;border:1px solid rgba(244,237,230,.28);background:rgba(13,5,8,.4)}
+.hero p.l{color:#e4d6d2;font-size:15px;line-height:1.6;max-width:62ch;margin-top:10px}.hero p.l em{color:var(--ink)}
+.trait{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14px;color:var(--mute)}.trait b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:17px;color:var(--gold);margin-right:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:500;font-size:15px;text-decoration:none;background:var(--ink);color:#14080c}
+.btn:hover{background:var(--gold)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid rgba(244,237,230,.35)}
+.btn.o:hover{background:rgba(244,237,230,.08)}
+.ph{aspect-ratio:4/5;border:1px dashed rgba(224,178,90,.6);border-radius:10px;display:grid;place-content:center;text-align:center;gap:4px;padding:16px;background:rgba(13,5,8,.55)}
+.ph b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px}
+.ph span{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--wine)}
+.stats div{padding:9px max(2vw,14px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(18px,2vw,23px);color:var(--gold)}
+.stats span{color:var(--mute);font-size:13px}
+
+/* expandable cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;align-items:start}
+details.c{background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .3s}
+details.c:hover,details.c[open]{border-color:rgba(224,178,90,.45)}
+details.c summary{list-style:none;cursor:pointer;padding:16px 46px 16px 16px;position:relative;display:grid;gap:4px;min-height:44px}
+details.c summary::-webkit-details-marker{display:none}
+details.c summary::after{content:"+";position:absolute;right:14px;top:14px;z-index:1;background:var(--card);width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-size:17px;line-height:1;transition:transform .3s var(--ease)}
+details.c[open] summary::after{transform:rotate(45deg)}
+.c small{font-size:12px;font-weight:600;color:var(--gold)}
+.c h3{font-size:20px}
+.c .one{color:var(--mute);font-size:14px}
+.c .st{font-size:12px;font-weight:600;color:var(--mute)}
+.c .st.ok{color:var(--ok)}
+.c .more{padding:0 16px 16px;display:grid;gap:10px;font-size:14px;color:#d8cbcc}
+.c .more a{color:var(--gold)}
+.thumb{height:84px;margin:-16px -46px 8px -16px;border-radius:11px 11px 0 0;position:relative;overflow:hidden}
+.thumb::before,.thumb::after{content:"";position:absolute;left:0;right:0;height:9px;background:#050203 radial-gradient(circle,#2a1018 2px,transparent 2.5px) 0 50%/14px 9px repeat-x}
+.thumb::before{top:0}.thumb::after{bottom:0}
+.proof{border:1px dashed rgba(224,178,90,.5);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.proof b{color:var(--gold);font-weight:600;margin-right:6px}
+.proof a.pl{color:var(--gold);margin-right:10px;text-decoration:none;border-bottom:1px solid rgba(224,178,90,.6)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;border:1px solid rgba(224,178,90,.35)}
+.c.wide{grid-column:1/-1}
+.thumb.img{height:160px;background-size:cover;background-position:center}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.thumb .play::before{content:"";width:40px;height:40px;border-radius:50%;background:var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s}
+.thumb .play::after{content:"";position:absolute;margin-left:4px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #140a0e}
+.thumb .play:hover::before{transform:scale(1.1)}
+.ba{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.ba>b{grid-column:1/-1;color:var(--gold);font-weight:600;font-size:13px}
+.ba figure{margin:0}
+.ba figure div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ba img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid rgba(224,178,90,.35)}
+.ba figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.gal.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));margin:0}
+.gal.g4 img{aspect-ratio:16/9}
+.cred{margin:0}.cred img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(224,178,90,.35)}.cred figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.fill{color:var(--gold);border-bottom:1px dashed rgba(224,178,90,.6)}
+.alt{background:var(--wine)}
+.alt details.c{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.slot{border:1px dashed rgba(224,178,90,.55);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;background:radial-gradient(circle at 20% 50%,rgba(200,40,60,.2),transparent 70%)}
+.slot .play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.slot .play::before{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--ink)}
+.slot b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px}
+.slot span{color:var(--mute);font-size:13px}
+
+/* contact */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.way{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);display:grid;gap:4px;align-content:start}
+.way small{color:var(--mute);font-size:12px}
+.way a{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.way a:hover{color:var(--gold)}
+.way button{justify-self:start;margin-top:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.way button:hover{background:var(--ink);color:#14080c}
+footer{color:#8f8486;font-size:13px;padding:20px max(5vw,16px);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--deep)}
+
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stats,.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}}
+@media(max-width:560px){.hgrid{grid-template-columns:minmax(0,1fr)}.ph{max-width:200px}
+.portrait{max-width:150px;margin-inline:auto}.slots{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 
-<style>
-nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
-nav.on{background:rgba(13,5,8,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none;flex-wrap:wrap}
-nav b{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:500;margin-right:auto;text-decoration:none}
-nav b em{color:var(--gold);font-style:italic}
-nav .links{display:flex;gap:2px;overflow-x:auto}
-nav .links a{flex:none;text-decoration:none;padding:10px 12px;font-size:14px;color:var(--mute);position:relative}
-nav .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-nav .links a:hover,nav .links a:focus-visible{color:var(--ink);outline:none}
-nav .links a:hover::after,nav .links a:focus-visible::after{transform:scaleX(1)}
-</style>
-<nav id="nav"><div class="wrap"><b>H<em>R</em>G</b><div class="links">
-<a href="#about">About</a><a href="#work">Work</a><a href="#next">Coming soon</a><a href="#craft">Process</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+<nav><div class="wrap"><b>H<em>R</em>G</b><div>
+<a href="#firsts">Firsts</a><a href="#hybrid">Hybrid film</a><a href="#work">Work</a><a href="#next">Upcoming</a><a href="#journey">Journey</a><a href="#awards">Awards</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
 </div></div></nav>
 
-<style>
-.hero{position:relative;min-height:max(100svh,620px);display:grid;align-items:end;overflow:hidden;background:var(--deep);isolation:isolate}
-.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.scene g{transition:transform 1.2s var(--ease)}
-.sunup{animation:rise 3.2s var(--ease) .6s both}
-@keyframes rise{from{transform:translateY(160px)}to{transform:none}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,5,8,.55) 0%,transparent 30%,transparent 50%,rgba(13,5,8,.92) 88%)}
-.cur{position:absolute;top:0;bottom:0;width:52%;z-index:5;background:repeating-linear-gradient(90deg,#5c0f1d 0 18px,#8e1b2b 30px,#6a1220 44px,#4a0b16 56px);box-shadow:inset 0 -60px 80px rgba(0,0,0,.6);pointer-events:none}
-.cur.l{left:0;animation:openL 2.2s var(--ease) .25s both}
-.cur.r{right:0;animation:openR 2.2s var(--ease) .25s both}
-.cur::after{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#3a0810,transparent);border-bottom:1px solid rgba(224,178,90,.4)}
-@keyframes openL{to{transform:translateX(-92%)}}
-@keyframes openR{to{transform:translateX(92%)}}
-@media(max-width:700px){.cur.l{animation-name:openLm}.cur.r{animation-name:openRm}}
-@keyframes openLm{to{transform:translateX(-97%)}}@keyframes openRm{to{transform:translateX(97%)}}
-.title{position:relative;padding:0 max(5vw,16px) clamp(48px,8vh,96px);max-width:1240px;margin:0 auto;width:100%}
-.title .kick{opacity:0;animation:fade 1s ease 2.4s both}
-.name{font-size:clamp(46px,9vw,132px);font-weight:500;letter-spacing:-.01em;line-height:.98}
-.name span{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);animation:letter .9s var(--ease) both}
-.name .g{font-style:italic;color:var(--gold)}
-@keyframes letter{to{opacity:1;transform:none;filter:none}}
-.sub{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:28px;opacity:0;animation:fade 1s ease 3.1s both}
-.sub p{margin:0;color:#d9cccd;max-width:56ch;font-size:17px;line-height:1.65}.sub p em{color:var(--ink)}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;background:var(--ink);color:#14080c;transition:transform .3s var(--ease),background .3s}
-.btn:hover{transform:translateY(-2px);background:var(--gold)}
-.btn.o{background:transparent;color:var(--ink);border:1px solid rgba(244,237,230,.35)}
-.btn.o:hover{background:rgba(244,237,230,.08)}
-.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.cues{display:flex;gap:12px;flex-wrap:wrap}
-.skip{position:absolute;right:max(5vw,16px);bottom:24px;z-index:6;background:none;border:0;color:var(--mute);font:inherit;font-size:13px;min-height:44px;cursor:pointer;animation:gone .5s ease 3.4s both}
-@keyframes gone{to{opacity:0;visibility:hidden}}
-</style>
-<header class="hero" id="top">
-<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<header class="hero">
+<svg class="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140712"/><stop offset=".45" stop-color="#4a1424"/><stop offset=".75" stop-color="#b44a30"/><stop offset="1" stop-color="#f0a65a"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140712"/><stop offset=".5" stop-color="#4a1424"/><stop offset=".8" stop-color="#b44a30"/><stop offset="1" stop-color="#f0a65a"/></linearGradient>
 <radialGradient id="sun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29a3e"/></radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2d8" stop-opacity=".18"/><stop offset="1" stop-color="#fff2d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2d8" stop-opacity=".16"/><stop offset="1" stop-color="#fff2d8" stop-opacity="0"/></linearGradient>
 </defs>
-<rect width="1600" height="900" fill="url(#sky)"/>
-<g data-d="6"><circle cx="300" cy="150" r="1.6" fill="#fff" opacity=".6"/><circle cx="520" cy="90" r="1.2" fill="#fff" opacity=".5"/><circle cx="1180" cy="120" r="1.4" fill="#fff" opacity=".5"/><circle cx="1380" cy="210" r="1" fill="#fff" opacity=".4"/><circle cx="880" cy="60" r="1.2" fill="#fff" opacity=".5"/></g>
-<g data-d="10"><g class="sunup"><circle cx="800" cy="590" r="330" fill="url(#halo)"/><circle cx="800" cy="590" r="150" fill="url(#sun)"/></g></g>
-<g data-d="16"><path d="M-40 640 Q260 520 520 600 T1040 570 T1640 610 V900 H-40Z" fill="#7a2a2c"/></g>
-<g data-d="26"><path d="M-40 700 Q320 610 700 680 T1300 650 T1640 690 V900 H-40Z" fill="#3e1018"/>
-<g transform="translate(1110 640)" fill="none" stroke="#1c060b" stroke-width="7"><circle r="54"/><circle r="10" fill="#1c060b"/><path d="M0-54V54M-54 0H54M-38-38L38 38M38-38L-38 38"/></g></g>
-<g data-d="40"><path d="M-40 770 Q400 720 820 760 T1640 750 V900 H-40Z" fill="#1c060b"/>
-<path d="M520 772 l10-84 q6-24 24-24 q18 0 22 24 l10 84z" fill="#0d0508"/><circle cx="553" cy="648" r="15" fill="#0d0508"/><path d="M570 680 l70-44" stroke="#0d0508" stroke-width="7" stroke-linecap="round"/><path d="M640 600 q30 36 0 80" stroke="#0d0508" stroke-width="5" fill="none"/></g>
-<path d="M200 0L330 0L900 900L600 900Z" fill="url(#beam)"/><path d="M1400 0L1300 0L760 900L1040 900Z" fill="url(#beam)" opacity=".6"/>
+<rect width="1600" height="700" fill="url(#sky)"/>
+<circle cx="1160" cy="470" r="300" fill="url(#halo)"/><circle cx="1160" cy="470" r="130" fill="url(#sun)"/>
+<path d="M-40 520 Q260 420 520 490 T1040 470 T1640 500 V700 H-40Z" fill="#7a2a2c"/>
+<path d="M-40 580 Q320 500 700 560 T1300 540 T1640 570 V700 H-40Z" fill="#3e1018"/>
+<path d="M-40 640 Q400 600 820 630 T1640 625 V700 H-40Z" fill="#1c060b"/>
+<path d="M1300 640 l9-74 q5-21 21-21 q16 0 19 21 l9 74z" fill="#0d0508"/><circle cx="1329" cy="531" r="13" fill="#0d0508"/>
+<path d="M1000 0L1090 0L1500 700L1260 700Z" fill="url(#beam)"/>
 </svg>
-<div class="cur l"></div><div class="cur r"></div>
-<div class="title">
-<p class="kick">Director · Actor · AI filmmaker</p>
-<h1 class="name" id="name" aria-label="Harshavardhan Royal Gajula">Harshavardhan <span class="g">Royal</span> Gajula</h1>
-<div class="sub"><p>A theatre actor for ten years, a filmmaker and the founder of Roy Studios. I made the first AI video song to win an award, brought AI video into a feature film, and introduced Hybrid AI Stage Drama to theatre with <em>Panduga Sayanna</em>, blending live performance with moving backgrounds. Most recently I was the AI Artist on <em>Alias Rukmini</em>, presented by Nani.</p>
-<div class="cues"><a class="btn" href="#work">Enter the reel →</a><a class="btn o" href="#contact">Get in touch</a></div></div>
+<div class="wrap band hgrid">
+<div>
+<h1>Harshavardhan <em>Royal</em> Gajula</h1>
+<div class="chips"><span>Director</span><span>Actor</span><span>AI filmmaker</span><span>Founder, Roy Studios</span></div>
+<div class="trait"><span><b>Ekasantagrahi</b> grasps anything at first hearing</span><span><b>Nityavidyarthi</b> a student for life</span></div>
+<p class="l">Born in Anantapur, Harshavardhan Royal is a mechanical engineering graduate, theatre actor, filmmaker and founder of Roy Studios. The ability to grasp and the curiosity of a lifelong student drive him to explore what’s forthcoming in film, business and technology.</p>
+<p class="l">My work spans some of the earliest creative uses of AI in Indian entertainment. Made the first AI video song to win an award from the Telangana Govt., brought AI video into a feature film through <em>Suravaram</em>, and introduced Hybrid AI Stage Drama to theatre, evolving it to blend live performance with moving backgrounds. Most recently, worked as an AI Artist on <em>Alias Rukmini</em>.</p>
+<p class="l">Today, Harshavardhan works with AI across films, anime, commercials, medical illustration and design, and also builds apps and websites with AI. His vision is to create interactive VR experiences that bring historical places back to life.</p>
+<div class="cta"><a class="btn" href="#work">See the work</a><a class="btn o" href="#contact">Get in touch</a></div>
 </div>
-<button class="skip" id="skip">Skip intro</button>
-</header>
-
-<style>
-.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--wine);padding:18px 0}
-.marq div{display:flex;gap:48px;width:max-content;animation:mq 36s linear infinite;font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,3vw,34px);font-style:italic;color:var(--mute)}
-.marq b{font-weight:500;font-style:normal;color:var(--gold)}
-@keyframes mq{to{transform:translateX(-50%)}}
-</style>
-<div class="marq" aria-hidden="true"><div id="mq"></div></div>
-
-<style>
-#about .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:end}
-.big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.3vw,42px);line-height:1.28;margin:0}
-.big em{color:var(--gold)}
-#about .copy p{color:var(--mute);max-width:56ch}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--line);grid-column:1/-1}
-.stats strong{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(34px,4.4vw,58px);line-height:1}
-.stats span{color:var(--mute);font-size:14px}
-@media(max-width:820px){#about .wrap{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="about" class="band"><div class="wrap">
-<div><p class="kick">About</p>
-<p class="big">Theatre taught me <em>performance and rhythm.</em> Directing on impossible schedules taught me to make every shot count. AI lets me put on screen what budgets never could.</p></div>
-<div class="copy">
-<p>I'm a theatre actor, film director and entrepreneur working where live performance, cinema and generative AI meet. My films range across mythology, history, social drama and contemporary stories, always reaching for realistic, emotional, deeply human moments.</p>
-<p>I founded ROY.AI, now growing into Roy Studios, to bring this way of working to filmmakers, theatre companies, institutions and brands.</p>
+<img class="portrait" src="portrait.jpg" alt="Harshavardhan Royal Gajula on set, in a white t-shirt and round glasses" width="640" height="800">
 </div>
 <div class="stats">
-<div><strong>3 days</strong><span>to shoot an entire feature, on two cameras and ₹9.5 lakh</span></div>
-<div><strong>Awardee</strong><span>Telangana Bathukamma Film Festival</span></div>
-<div><strong>Founder</strong><span>ROY.AI Enterprise · Roy Studios</span></div>
+<div><strong>10 years</strong><span>Theatre actor</span></div>
+<div><strong>4 firsts</strong><span>In AI film and theatre</span></div>
+<div><strong>3 days</strong><span>To shoot a full feature</span></div>
+<div><strong>Awardee</strong><span>Bathukamma Film Festival</span></div>
+</div>
+</header>
+
+<main>
+<section id="firsts" class="band"><div class="wrap">
+<div class="hd"><h2>Firsts</h2><span>Tap any card for more</span></div>
+<div class="grid">
+<details class="c"><summary><small>2025</small><h3>First AI video song to win an award</h3><p class="one">Bathukamma Festival song</p></summary><div class="more"><p>I made the first video song with AI, the Bathukamma Festival song for the Government of Telangana, and it won an award in 2025 itself. <span class="fill">Award name to add</span></p><div class="proof"><b>Proofs</b><a class="pl" href="https://youtu.be/DTzynvvqvgw" target="_blank" rel="noopener">Watch the song ↗</a> Certificate and photos to add</div></div></details>
+<details class="c"><summary><small>Feature film</small><h3>First AI video in a feature film</h3><p class="one">Suravaram</p></summary><div class="more"><p>The first in the field to use AI video in a feature film, with <em>Suravaram</em>, taking a drama to the screen as a next-level experience.</p><div class="proof"><b>Proofs</b>Links, photos and videos to add</div></div></details>
+<details class="c"><summary><small>Theatre</small><h3>First Hybrid AI Stage Drama</h3><p class="one">Panduga Sayanna</p></summary><div class="more"><p>Panduga Sayanna, where AI video is intertwined with narration and the traditional theatre play.</p><div class="proof"><b>Proofs</b><a class="pl" href="https://youtu.be/eKtNyUh4F8o" target="_blank" rel="noopener">Watch the play ↗</a> Photos to add</div></div></details>
+<details class="c"><summary><small>Theatre</small><h3>First live action with moving stage backgrounds</h3></summary><div class="more"><p>Live performances blended seamlessly with moving backgrounds, a world that mesmerised the audience and carried them inside the story.</p><div class="proof"><b>Proofs</b>Links, photos and videos to add</div></div></details>
 </div>
 </div></section>
 
-<style>
-#work{background:var(--deep);padding-inline:0}
-#work .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto 40px}
-.ctl{display:flex;align-items:center;gap:12px}
-.ctl output{font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--mute);min-width:64px;text-align:center}
-.ctl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .3s,border-color .3s}
-.ctl button:hover{background:var(--ink);color:#14080c}
-.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.reel{display:flex;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 28px;scrollbar-width:none;outline:none}
-.reel::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(84vw,760px);scroll-snap-align:center;min-width:0}
-.film{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;padding:22px 0}
-.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:22px;background:#050203 radial-gradient(circle,#1c0a10 3px,transparent 4px) 0 50%/28px 22px repeat-x;z-index:2}
-.film::before{top:0}.film::after{bottom:0}
-.film .pic{position:relative;height:100%;overflow:hidden}
-.film svg{width:100%;height:100%;display:block;transform:scale(1.04);transition:transform 1.4s var(--ease)}
-.slide:hover .film svg{transform:scale(1.12)}
-.film .t{position:absolute;left:24px;bottom:18px;right:24px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,3.2vw,40px);line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-.meta{display:flex;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
-.meta b{color:var(--gold);font-weight:500;font-size:14px}
-.slide p{color:var(--mute);margin:6px 0 0;max-width:60ch;font-size:15px}
-.prog{height:1px;background:var(--line);max-width:1240px;margin:8px auto 0;position:relative}
-.prog i{position:absolute;left:0;top:-1px;height:3px;background:var(--gold);width:10%;transition:width .4s var(--ease),left .4s var(--ease)}
-.note{max-width:1240px;margin:20px auto 0;padding-inline:max(5vw,16px);font-size:13px;color:var(--mute)}
-</style>
-<section id="work" class="band">
-<div class="head"><div><p class="kick">Selected work</p><h2>The <i>reel</i></h2></div>
-<div class="ctl"><button id="prev" aria-label="Previous project">←</button><output id="count">1 / 10</output><button id="next1" aria-label="Next project">→</button></div></div>
-<div class="reel" id="reel" tabindex="0" aria-label="Selected work, scroll sideways"></div>
-<div style="padding-inline:max(5vw,16px)"><div class="prog"><i id="bar"></i></div></div>
-<p class="note">Illustrated frames stand in until stills and trailers are added.</p>
-</section>
-
-<style>
-#next .wrap>p{margin-bottom:48px}
-.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;perspective:1200px}
-.poster{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 20px 50px rgba(0,0,0,.4);background:var(--wine)}
-.poster:hover{box-shadow:0 40px 80px rgba(0,0,0,.6)}
-.poster svg{position:absolute;inset:0;width:100%;height:100%}
-.poster .in{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(transparent,rgba(10,4,6,.92) 40%)}
-.poster h3{font-size:clamp(28px,2.8vw,36px);font-weight:700;letter-spacing:.01em}
-.poster b{display:block;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:6px}
-.poster p{margin:8px 0 0;font-size:14px;color:#d8cbcc;line-height:1.5}
-</style>
-<section id="next" class="band"><div class="wrap">
-<p class="kick">In development</p><h2>Coming <i>soon</i></h2>
-<p class="lede">Feature films and sequences now being written and produced.</p>
-<div class="posters" id="posters"></div>
-</div></section>
-
-<style>
-#craft{background:var(--wine)}
-#craft .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,7vw,110px)}
-.line{position:relative;padding-left:40px}
-.line::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.line i.fill{position:absolute;left:10px;top:8px;width:3px;height:0;background:linear-gradient(var(--gold),var(--acc));border-radius:2px}
-.step{position:relative;padding:0 0 34px}
-.step::before{content:"";position:absolute;left:-36px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--wine);border:2px solid var(--gold)}
-.step b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px}
-.step span{color:var(--mute);font-size:15px}
-@media(max-width:820px){#craft .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="craft" class="band"><div class="wrap">
-<div style="position:sticky;top:110px;align-self:start"><p class="kick">Process</p><h2>From story to <i>screen</i></h2>
-<p class="lede">I've studied and tested nearly every video-generation model, from entry-level tools to the best in the field, and choose the right one for each shot. The results then go through a real post-production pipeline.</p></div>
-<div class="line" id="line"><i class="fill" id="fill"></i><div id="pipe"></div></div>
-</div></section>
-
-<style>
-#studio .wrap>.lede{margin-bottom:56px}
-.divs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.dv{background:var(--bg);padding:34px 30px;position:relative;overflow:hidden;transition:background .5s}
-.dv::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(200,40,60,.35),transparent);opacity:0;transition:opacity .6s}
-.dv:hover::before{opacity:1}
-.dv h3{font-size:28px;position:relative}
-.dv p{margin:10px 0 0;color:var(--mute);font-size:15px;position:relative}
-.founders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-top:64px}
-.fd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:center}
-.fd .mono{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:26px;background:linear-gradient(135deg,var(--acc),#4a0b16);color:var(--ink)}
-.fd small{color:var(--gold);font-size:13px}
-.fd b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px;line-height:1.2}
-.fd span{color:var(--mute);font-size:14px}
-</style>
-<section id="studio" class="band"><div class="wrap">
-<p class="kick">The company</p><h2>Roy <i>Studios</i></h2>
-<p class="lede">ROY.AI Enterprise, my AI production company, is growing into Roy Studios: animation and 3D shorts, 3D characters and locations for film, and content for brands. We're building the team and welcome new projects.</p>
-<div class="divs">
-<div class="dv"><h3>Roy AI Studio</h3><p>AI films, animation shorts, 3D characters and environments, motion transfer and background replacement.</p></div>
-<div class="dv"><h3>Roy Design Studio</h3><p>Posters, stage LED backgrounds, campaign and brand visuals.</p></div>
-<div class="dv"><h3>Branding house</h3><p>Marketing and content creation for businesses: reels, ads, songs and social campaigns.</p></div>
-</div>
-<div class="founders">
-<div class="fd"><div class="mono">HR</div><div><small>Co-founder</small><b>Harshavardhan Royal Gajula</b><span>Director, actor and AI filmmaker</span></div></div>
-<div class="fd"><div class="mono">BM</div><div><small>Co-founder</small><b>BM Reddy</b><span>Theatre director; seven-time Nandi Award winner and Amruth Awardee, received from the Vice-President of India</span></div></div>
+<section id="hybrid" class="band alt"><div class="wrap">
+<div class="hd"><h2>Hybrid <i>film</i></h2><span>The making of Alias Rukmini</span></div>
+<div class="grid">
+<details class="c wide"><summary><div class="thumb img" style="background-image:url(rukmini/01.jpg)"></div><small>Hybrid film · In production 2026</small><h3>Alias Rukmini</h3><p class="one">AI Artist · Presented by Nani under Unanimous Productions</p></summary><div class="more">
+<p><b>My role:</b> I worked as an AI Artist on Alias Rukmini, presented by Nani under Unanimous Productions.</p>
+<p>A hybrid film shot on a bare white stage marked for tracking, then rebuilt in CG as a dreamlike world: a mirror-calm floor, tall glowing curtains and soft golden light, with each corner of the set holding a different scene from the story.</p>
+<p><b>Making:</b> live-action shoot on a tracked white stage, CG world building and AI compositing.</p>
+<div class="ba"><b>On set and final frame</b><figure><div><img src="rukmini/raw-01.jpg" alt="The full set, as shot on the white stage" loading="lazy"><img src="rukmini/01.jpg" alt="The full set, final frame" loading="lazy"></div><figcaption>The full set</figcaption></figure><figure><div><img src="rukmini/raw-02.jpg" alt="The sewing machine, as shot on the white stage" loading="lazy"><img src="rukmini/03.jpg" alt="The sewing machine, final frame" loading="lazy"></div><figcaption>The sewing machine</figcaption></figure><figure><div><img src="rukmini/raw-03.jpg" alt="Close-up, as shot on the white stage" loading="lazy"><img src="rukmini/06.jpg" alt="Close-up, final frame" loading="lazy"></div><figcaption>Close-up</figcaption></figure><figure><div><img src="rukmini/raw-04.jpg" alt="The writer’s desk, as shot on the white stage" loading="lazy"><img src="rukmini/12.jpg" alt="The writer’s desk, final frame" loading="lazy"></div><figcaption>The writer’s desk</figcaption></figure></div>
+<div class="gal g4"><img src="rukmini/04.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/02.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/05.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/07.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/08.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/09.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/10.jpg" alt="Alias Rukmini still" loading="lazy"><img src="rukmini/11.jpg" alt="Alias Rukmini still" loading="lazy"></div>
+<figure class="cred"><img src="rukmini/credits.jpg" alt="Alias Rukmini end credits in Telugu, with the AI Artist credit on the right" loading="lazy" width="1078" height="533"><figcaption>The film’s end credits, showing my AI Artist credit (right).</figcaption></figure>
+<div class="proof"><b>Proofs</b>Film credits and making stills above. Trailer and links to add</div>
+</div></details>
 </div>
 </div></section>
 
-<style>
-#contact{background:var(--deep);position:relative;overflow:hidden;text-align:center}
-#contact::before{content:"";position:absolute;left:50%;top:100%;width:900px;height:900px;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgba(224,178,90,.25),rgba(200,40,60,.12) 50%,transparent);pointer-events:none}
-#contact h2{font-size:clamp(44px,8vw,110px);position:relative}
-#contact .lede{margin:22px auto 48px;position:relative}
-.ways{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
-.way{border:1px solid var(--line);border-radius:14px;padding:24px 28px;min-width:min(100%,300px);text-align:left;background:rgba(20,8,12,.6);backdrop-filter:blur(6px);transition:border-color .4s,transform .4s var(--ease)}
-.way:hover{border-color:rgba(224,178,90,.5);transform:translateY(-3px)}
-.way small{display:block;color:var(--mute);font-size:13px}
-.way a{font-family:"Playfair Display",Georgia,serif;font-size:22px;text-decoration:none;overflow-wrap:anywhere}
-.way button{display:block;margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.way button:hover{background:var(--ink);color:#14080c}
-.way button:focus-visible{outline:2px solid var(--gold)}
-footer{background:var(--deep);color:#8f8486;font-size:13px;padding:24px max(5vw,16px);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:60;opacity:0;transition:width .3s,height .3s,margin .3s,opacity .3s,background .3s}
-.ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(224,178,90,.12)}
-</style>
-<section id="contact" class="band"><div class="wrap">
-<p class="kick">Contact</p>
-<h2>Let's make it <i>cinematic</i></h2>
-<p class="lede">Films, trailers, theatre backgrounds, animation or brand content — tell me the story and I'll find the way to put it on screen.</p>
+<section id="work" class="band"><div class="wrap">
+<div class="hd"><h2>Selected <i>work</i></h2><span>Press play to watch on YouTube</span></div>
+<div class="grid" id="works"></div>
+</div></section>
+
+<section id="next" class="band alt"><div class="wrap">
+<div class="hd"><h2>Coming <i>soon</i></h2></div>
+<div class="grid" id="dev"></div>
+</div></section>
+
+<section id="journey" class="band"><div class="wrap">
+<div class="hd"><h2>Journey</h2></div>
+<div class="grid">
+<details class="c"><summary><small>Theatre</small><h3>Theatre actor</h3><p class="one">10 years on stage</p></summary><div class="more"><p>The stage taught me performance and rhythm. <span class="fill">Plays and roles to add</span></p><div class="proof"><b>Proofs</b>Photos, videos and press links to add</div></div></details>
+<details class="c"><summary><small>Direction</small><h3>Director</h3><p class="one">Alongside BM Reddy garu</p></summary><div class="more"><p>My direction work, across films and theatre, was made by me alongside BM Reddy garu.</p><div class="proof"><b>Proofs</b>Links, photos and videos to add</div></div></details>
+<details class="c"><summary><small>Screen</small><h3>Short films</h3><p class="one">Acted in multiple short films</p></summary><div class="more"><p><span class="fill">Titles and roles to add</span></p><div class="proof"><b>Proofs</b><a class="pl" href="https://www.youtube.com/playlist?list=PL3e0U3BnMj8ZGfSCjWbfpYNdfN8v9_Smz" target="_blank" rel="noopener">Watch the short films playlist ↗</a></div></div></details>
+<details class="c"><summary><small>Education</small><h3>Graduation</h3><p class="one">Malla Reddy College of Engineering, JNTUH</p></summary><div class="more"><p>I graduated from Malla Reddy College of Engineering, affiliated to JNTU Hyderabad.</p></div></details>
+<details class="c"><summary><small>Career · 2 years</small><h3>US IT recruiter</h3><p class="one">Right after graduation</p></summary><div class="more"><p>As soon as I finished my graduation, I worked as a US IT recruiter for two years.</p></div></details>
+<details class="c"><summary><small>Career</small><h3>Chief Operations Officer</h3><p class="one">Smart Tech Technologies</p></summary><div class="more"><p>I joined my friend’s company, Smart Tech Technologies, as Chief Operations Officer.</p><p>We took on the franchise of Jugnu, a taxi aggregator app, and worked with the Income Tax Department as a third-party company on cyber investigations.</p></div></details>
+<details class="c"><summary><small>Career</small><h3>Co-founder</h3><p class="one">Phoenix Solutions</p></summary><div class="more"><p>Phoenix Solutions trained software employees for multiple MNC companies. We scheduled batches and trained them on upgraded technologies, to keep their current employees up to date.</p></div></details>
+<details class="c"><summary><small>Founder</small><h3>The Branding House</h3><p class="one">Promotion and publicity</p></summary><div class="more"><p>I have always been driven towards business. The Branding House is a promotion and publicity business, with clients in Bangalore across cafés, bodybuilding, medical and more.</p></div></details>
+<details class="c"><summary><small>Career</small><h3>Business Consultant</h3><p class="one">Onix IT Solutions, Hyderabad</p></summary><div class="more"><p>I worked as a Business Consultant at Onix IT Solutions in Hyderabad.</p></div></details>
+</div>
+</div></section>
+
+<section id="awards" class="band alt"><div class="wrap two">
+<div>
+<div class="hd"><h2>Awards</h2></div>
+<div class="grid">
+<details class="c"><summary><small>Film festival · 2025</small><h3>Telangana Bathukamma Film Festival</h3><p class="one">Awardee, Bathukamma Video Song</p></summary><div class="more"><p>Bathukamma Young Filmmakers Awards, presented by the Telangana State Film Development Corporation. Winner in the Bathukamma Video Song category, with a ₹3 lakh prize.</p><div class="gal"><img src="award-handover.jpg" alt="On stage at the Bathukamma Young Filmmakers Awards" loading="lazy" width="1400" height="933"><img src="award-winners.jpg" alt="Winners group photo at the Bathukamma Young Filmmakers Awards" loading="lazy" width="1400" height="933"></div><div class="proof"><b>Proofs</b>Award photos above. Certificate and links to add</div></div></details>
+<details class="c"><summary><small>2025</small><h3>AI video song award</h3><p class="one">For the Bathukamma Festival song</p></summary><div class="more"><p><span class="fill">Award name to add</span></p><div class="proof"><b>Proofs</b>Certificate, photos and links to add</div></div></details>
+</div>
+</div>
+<div>
+<div class="hd"><h2>Watch</h2></div>
+<div class="slots" style="grid-template-columns:minmax(0,1fr)">
+<div class="slot"><div class="play"></div><div><b>Showreel</b><span>Showreel link to add</span></div></div>
+<a class="slot" href="https://www.youtube.com/playlist?list=PL3e0U3BnMj8ZGfSCjWbfpYNdfN8v9_Smz" target="_blank" rel="noopener" style="text-decoration:none"><div class="play"></div><div><b>YouTube playlist</b><span>Short films ↗</span></div></a>
+</div>
+</div>
+</div></section>
+
+<section id="studio" class="band"><div class="wrap two">
+<div>
+<div class="hd"><h2>Roy <i>Studios</i></h2></div>
+<details class="c"><summary><small>Founder</small><h3>Roy Studios</h3><p class="one">With theatre director BM Reddy garu</p></summary><div class="more">
+<p><b>Roy AI Studio:</b> AI films, animation and 3D shorts, 3D characters and locations, motion transfer, background replacement.</p>
+<p><b>Roy Design Studio:</b> posters, stage LED backgrounds, campaign and brand visuals.</p>
+<p><b>Branding house:</b> reels, ads, songs and social campaigns for businesses.</p>
+<p>BM Reddy is a seven-time Nandi Award winner and an Amruth Awardee, received from the Vice-President of India.</p>
+<p><a href="https://claude.ai/artifact/SoDvNxQSiPRpzMsR2MafCb" target="_blank" rel="noopener">Visit ROY.AI ↗</a></p>
+</div></details>
+<details class="c" style="margin-top:14px"><summary><small>Also running</small><h3>Design studio</h3><p class="one">Websites and apps</p></summary><div class="more">
+<p>I also run a design studio that makes websites and develops apps.</p>
+<p><b>Vision:</b> in the future, I want the design studio to develop virtual reality experiences integrated with historical places.</p>
+</div></details>
+</div>
+<div>
+<div class="hd"><h2>Process</h2></div>
+<details class="c"><summary><small>From story to screen</small><h3>Real performances, AI-built worlds</h3><div class="tags" style="margin-top:6px"><span>Video models</span><span>Blender + AI</span><span>ComfyUI</span><span>Nuke</span><span>Telugu</span></div></summary><div class="more">
+<p><b>Story:</b> mythological, historical, social and contemporary scripts written for emotion and connection.</p>
+<p><b>Look:</b> reference sheets and storyboards, in photoreal fantasy or painterly 2.5D.</p>
+<p><b>Generation:</b> the right video model for each shot, from hands-on research across the field.</p>
+<p><b>3D and finishing:</b> AI-assisted Blender, ComfyUI pipelines into Nuke, motion transfer and background changes.</p>
+</div></details>
+</div>
+</div></section>
+
+<section id="contact" class="band alt"><div class="wrap">
+<div class="hd"><h2>Let's make it <i>cinematic</i></h2><span>Films, trailers, theatre, animation and brand content</span></div>
 <div class="ways">
-<div class="way"><small>Email</small><a href="mailto:roy.aistdio@gmail.com">roy.aistdio@gmail.com</a><button data-c="roy.aistdio@gmail.com">Copy email</button></div>
-<div class="way"><small>Phone / WhatsApp</small><a href="tel:+917981224850">+91 79812 24850</a><button data-c="+917981224850">Copy number</button></div>
+<div class="way"><small>Email</small><a href="mailto:harshazofficial@gmail.com">harshazofficial@gmail.com</a><button data-c="harshazofficial@gmail.com">Copy</button></div>
+<div class="way"><small>Phone</small><a href="tel:+917981224850">+91 79812 24850</a><button data-c="+917981224850">Copy</button></div>
+<div class="way"><small>WhatsApp</small><a href="https://wa.me/917981224850" target="_blank" rel="noopener">Message me ↗</a></div>
+<div class="way"><small>Instagram</small><a href="https://www.instagram.com/harsha_vardhan_royal__/" target="_blank" rel="noopener">@harsha_vardhan_royal__ ↗</a></div>
 </div>
 </div></section>
-<footer><span>© 2026 Harshavardhan Royal Gajula</span><span>ROY.AI · Roy Studios</span></footer>
-<div class="ring" id="ring"></div>
+</main>
+<footer><span>© 2026 Harshavardhan Royal Gajula</span><span>Founder, Roy Studios</span></footer>
 
 <script>
 {
-const $=id=>document.getElementById(id);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* name, letter by letter */
-const nm=$('name');
-{let k=0;const st='opacity:1;transform:none;filter:none;animation:none;white-space:nowrap';const wrap=t=>`<span style="${st}">`+[...t].map(c=>`<span aria-hidden="true" style="animation-delay:${(1.1+k++*0.055).toFixed(2)}s">${c}</span>`).join('')+'</span>';
-nm.innerHTML=wrap('Harshavardhan')+' <span class="g" style="'+st+'">'+wrap('Royal')+'</span> '+wrap('Gajula');}
-$('skip').addEventListener('click',()=>{document.querySelectorAll('.hero *').forEach(e=>{e.style.animationDuration='0s';e.style.animationDelay='0s'})});
-
-/* parallax */
-const layers=[...document.querySelectorAll('.scene [data-d]')];
-if(!reduce&&matchMedia('(pointer:fine)').matches){
-document.querySelector('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;layers.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-x*d*1.6}px,${-y*d*.7}px)`})});
-}
-
-/* nav */
-const nav=$('nav');const onS=()=>nav.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
-
-/* marquee */
-const words=['Director','Actor','AI filmmaker','Theatre','Mythology','History','Social drama','Animation','3D worlds','ROY.AI'];
-const line=words.map(w=>`<span>${w}</span><b>✦</b>`).join('');
-$('mq').innerHTML=line+line;
-
-/* reel */
-const scene=(a,b,c,k)=>{const shapes={
-mount:`<circle cx="560" cy="130" r="56" fill="#ffd27a"/><path d="M0 360 L220 150 L330 240 L470 110 L800 360Z" fill="${c}"/><path d="M450 128 l20-30 l20 30z" fill="#ffd27a"/>`,
-flag:`<path d="M0 300 Q400 240 800 300V360H0Z" fill="${c}"/><path d="M400 60V280" stroke="#0d0508" stroke-width="6"/><path d="M400 64q70-20 130 10v70q-60-28-130-10z" fill="#e0b25a"/>`,
-clap:`<rect x="250" y="150" width="300" height="160" rx="6" fill="#0d0508"/><path d="M250 112l290-44 10 54-290 44z" fill="${c}"/><path d="M300 106l24 44M370 95l24 44M440 84l24 44" stroke="#0d0508" stroke-width="18"/>`,
-stage:`<path d="M0 0H230Q180 200 150 360H0Z" fill="${c}"/><path d="M800 0H570Q620 200 650 360H800Z" fill="${c}"/><ellipse cx="400" cy="340" rx="170" ry="18" fill="#fff" opacity=".18"/><path d="M380 340l9-80q12-22 24 0l9 80z" fill="#0d0508"/><circle cx="400" cy="244" r="15" fill="#0d0508"/>`,
-tiger:`<path d="M0 290Q400 250 800 290V360H0Z" fill="${c}"/><g fill="#0d0508"><ellipse cx="400" cy="240" rx="150" ry="52"/><circle cx="545" cy="205" r="42"/><path d="M262 230q-70-30-90 30" stroke="#0d0508" stroke-width="14" fill="none"/><path d="M330 280v40M380 285v40M450 285v40M500 280v40" stroke="#0d0508" stroke-width="20"/></g><g stroke="#e0b25a" stroke-width="7"><path d="M340 200l14 40M380 194l14 46M420 194l14 46M460 200l12 40"/></g>`,
-crowd:`<circle cx="180" cy="110" r="40" fill="#ffd27a"/><path d="M0 360V270Q400 210 800 270V360Z" fill="${c}"/>${[120,220,320,420,520,620,700].map((x,i)=>`<path d="M${x} 285l16-70h14l16 70z" fill="#0d0508"/><circle cx="${x+23}" cy="200" r="13" fill="#0d0508"/>`).join('')}`,
-flower:`<g transform="translate(400 300)">${[0,1,2,3,4].map(i=>`<ellipse rx="${190-i*34}" ry="${36-i*4}" cy="${-i*36}" fill="${['#ffcf3a','#ff7a3d','#e83a7a','#9b3fd0','#ffcf3a'][i]}"/>`).join('')}</g><rect y="330" width="800" height="30" fill="${c}"/>`,
-mic:`<rect x="365" y="70" width="70" height="130" rx="35" fill="#e0b25a"/><path d="M330 170q70 90 140 0M400 236v44M350 284h100" stroke="#e0b25a" stroke-width="9" fill="none"/>`,
-spark:`<g transform="translate(400 180)">${Array.from({length:12},(_,i)=>`<path d="M0 0L${Math.cos(i*.5236)*220} ${Math.sin(i*.5236)*220}" stroke="${c}" stroke-width="2" opacity=".45"/>`).join('')}<circle r="70" fill="none" stroke="${c}" stroke-width="5"/><circle r="26" fill="${c}"/></g>`
-};return `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="r${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="360" fill="url(#r${k})"/>${shapes[k]}</svg>`};
+const proof='<div class="proof"><b>Proofs</b>Stills, trailers and links to add</div>';
 const work=[
-["Kotappa Konda Charithra","Animation film","The sthala puranam and history of Kotappakonda, told cinematically from the sacred landscape back to the Daksha Yajna era.","#2a0e1c","#c0582e","#3a0d16","mount"],
-["Suravaram","Feature film · Social drama","A biopic of freedom fighter Suravaram Pratap Reddy, weaving a granddaughter's narration with his life in flashback.","#1a2230","#8a6a4a","#140a0c","flag"],
-["A feature in three days","Feature film","Seventy minutes of flashback in two days, present-day narration in one, with AI animation bridging the two.","#1c0c10","#8e1b2b","#e0b25a","clap"],
-["Porutalli Chakali Ilamma","Theatre · LED backgrounds","Period-true stills and animated loops for the stage: the Dora's gadi and village streets as they stood in that era.","#2e140e","#a8602a","#5c0f1d","stage"],
-["Panduga Sayanna","Theatre play","AI visuals for the stage play on Panduga Sayanna, including its tiger sequence.","#3a2010","#c88a3a","#4a2410","tiger"],
-["Samalamma Jathara","Documentary","A documentary on the Samalamma jathara festival.","#2a0e18","#d0703a","#3a1018","crowd"],
-["Bathukamma","Festival work","Film and visual work around the Bathukamma festival.","#22102e","#6a2a5a","#140a14","flower"],
-["Telangana Government song","Music video","A song production for the Government of Telangana.","#0e2226","#2e5a52","#0e2226","mic"],
-["Fantasy anime shorts","Animation shorts","Original fantasy anime shorts made with AI animation.","#10102a","#3a2060","#e0b25a","spark"],
-["Friends · Maanu","Previs · Demo","Friends is a previsualization; Maanu is a demo of AI filmmaking for productions.","#140a0e","#3a1a22","#c8283c","clap"]
+["Kotappa Konda Charithra","Animation film","Released",1,"The sthala puranam and history of Kotappakonda.","Told cinematically, from the sacred landscape back to the Daksha Yajna era.","#2a0e1c","#c0582e",[["Watch the film","https://youtu.be/xbGWtQb2zhI"]]],
+["Suravaram","Feature · Social drama","Completed",1,"Biopic of freedom fighter Suravaram Pratap Reddy.","A granddaughter's narration woven with his life in flashback.","#1a2230","#8a6a4a",[]],
+["A feature in three days","Feature film","Completed",1,"A full feature shot in three days.","Seventy minutes of flashback in two days and present-day narration in one, on two cameras, with AI animation bridging the two.","#1c0c10","#8e1b2b",[]],
+["Porutalli Chakali Ilamma","Theatre · LED backgrounds","Stage",0,"Period stage backgrounds, still and moving.","The Dora's gadi and village streets as they stood in that era, freshly built rather than in ruins.","#2e140e","#a8602a",[]],
+["Panduga Sayanna","Hybrid theatre play","Stage",0,"Live theatre with AI visuals.","Includes the play's tiger sequence.","#3a2010","#c88a3a",[["Watch the play","https://youtu.be/eKtNyUh4F8o"]]],
+["Samalamma Jathara","Historical documentary","Released",1,"A documentary on the Samalamma jathara.","","#2a0e18","#d0703a",[["Watch the documentary","https://youtu.be/X1zLKkJbL70"]]],
+["Bathukamma Festival song","Music video · Award winner","Released",1,"A song for the Government of Telangana, made with AI.","Winner in the Bathukamma Video Song category at the Bathukamma Young Filmmakers Awards, 2025.","#22102e","#6a2a5a",[["Watch the song","https://youtu.be/DTzynvvqvgw"]]],
+["Fantasy anime shorts","Animation shorts","Released",1,"Original fantasy shorts in AI animation.","","#10102a","#3a2060",[["Watch a short","https://youtu.be/0H0zNXBNXt0"]]],
+["Friends · Maanu","Previs · Demo","Online",1,"A previsualization and a demo.","Tests of AI filmmaking for productions.","#140a0e","#3a1a22",[["Watch Friends","https://youtu.be/_bVwnQ9bkCI"],["Watch Maanu","https://youtu.be/LacWfUS48I4"]]]
 ];
-const reel=$('reel');
-reel.innerHTML=work.map((w,i)=>`<article class="slide" aria-label="${i+1} of ${work.length}"><div class="film"><div class="pic">${scene(w[3],w[4],w[5],w[6]).replace(`id="r${w[6]}"`,`id="r${i}"`).replace(`url(#r${w[6]})`,`url(#r${i})`)}<div class="t">${w[0]}</div></div></div><div class="meta"><b>${w[1]}</b></div><p>${w[2]}</p></article>`).join('');
-const slides=[...reel.children];let cur=0;
-const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'})};
-$('prev').onclick=()=>go(cur-1);$('next1').onclick=()=>go(cur+1);
-reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
-const upd=()=>{const mid=reel.scrollLeft+reel.clientWidth/2;let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});cur=best;$('count').textContent=`${best+1} / ${slides.length}`;const w=100/slides.length;$('bar').style.width=w+'%';$('bar').style.left=(best*w)+'%'};
-reel.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
-
-/* posters */
-const P={
-sun:`<circle cx="150" cy="170" r="70" fill="#ffd27a"/><circle cx="150" cy="170" r="120" fill="#ffd27a" opacity=".15"/>${Array.from({length:16},(_,i)=>`<path d="M150 170L${150+Math.cos(i*.3927)*200} ${170+Math.sin(i*.3927)*200}" stroke="#ffd27a" stroke-width="2" opacity=".35"/>`).join('')}<path d="M80 330q70-60 140 0" stroke="#1c060b" stroke-width="8" fill="none"/><path d="M150 260v120" stroke="#1c060b" stroke-width="5"/>`,
-star:`<path d="M150 70l26 80h84l-68 50 26 80-68-50-68 50 26-80-68-50h84z" fill="#c8283c"/><path d="M60 330h180" stroke="#f4ede6" stroke-width="2" opacity=".3"/>`,
-bow:`<path d="M90 80q-60 130 0 260" stroke="#e0b25a" stroke-width="10" fill="none"/><path d="M90 80L90 340" stroke="#f4ede6" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<circle cx="${190+Math.cos(i*1.256)*40}" cy="${150+Math.sin(i*1.256)*40}" r="26" fill="#e83a7a" opacity=".8"/>`).join('')}<circle cx="190" cy="150" r="18" fill="#ffcf3a"/><path d="M96 210h150l-14-10m14 10l-14 10" stroke="#f4ede6" stroke-width="3" fill="none"/>`,
-hill:`<path d="M30 230 Q150 60 270 230Z" fill="#4a5a3a"/><path d="M150 230v-0" /><path d="M150 236v120" stroke="#1c1408" stroke-width="10"/><circle cx="150" cy="226" r="9" fill="#e0b25a"/>${[40,80,200,240].map(x=>`<path d="M${x} 400l10-46h10l10 46z" fill="#1c1408"/>`).join('')}<path d="M0 360q150 30 300 0v90H0z" fill="#1c1408"/>`
-};
+const lk=l=>l.map(x=>`<a class="pl" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('');
+document.getElementById('works').innerHTML=work.map(w=>`<details class="c"><summary><div class="thumb" style="background:linear-gradient(135deg,${w[6]},${w[7]})">${w[8].length?`<a class="play" href="${w[8][0][1]}" target="_blank" rel="noopener" aria-label="${w[8][0][0]}: ${w[0]} on YouTube"></a>`:''}</div><small>${w[1]}</small><h3>${w[0]}</h3><p class="one">${w[4]}</p><span class="st${w[3]?' ok':''}">${w[2]}${w[8].length?' · on YouTube':''}</span></summary><div class="more">${w[5]?`<p>${w[5]}</p>`:''}${w[8].length?`<div class="proof"><b>Watch</b>${lk(w[8])}</div>`:proof}</div></details>`).join('');
 const dev=[
-["Suryaputra","Trailer in production","The story of Karna. A 60-second trailer in painterly 2.5D, and the climax “The Curses Come Home” in cinematic photorealism.","#3a0d16","#c0582e","sun"],
-["Che","Feature · Writing","A Telugu AI feature on Che Guevara's life, birth to death, told from his own point of view.","#120a0c","#3a1418","star"],
-["Nava Manmadha","Feature · Development","A modern reimagining of Manmadha, centred on a college student with a traumatic past.","#2a0e24","#6a1a40","bow"],
-["Govardhana Giri","Sequence","Krishna lifts the hill: village tension building to heroic elevation.","#0e1a22","#3a5a6a","hill"]
+["Suryaputra","Trailer · In production","The story of Karna.","A 60-second trailer in painterly 2.5D, and the climax “The Curses Come Home” in cinematic photorealism with Telugu dialogue.","#3a0d16","#c0582e"],
+["Che","Feature · Writing","Che Guevara's life, from his own point of view.","A Telugu AI feature, birth to death, in a photoreal look.","#120a0c","#3a1418"]
 ];
-$('posters').innerHTML=dev.map((d,i)=>`<article class="poster" tabindex="0"><svg viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="p${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d[3]}"/><stop offset="1" stop-color="${d[4]}"/></linearGradient></defs><rect width="300" height="450" fill="url(#p${i})"/>${P[d[5]]}</svg><div class="in"><b>${d[1]}</b><h3>${d[0]}</h3><p>${d[2]}</p></div></article>`).join('');
-if(!reduce&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.poster').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(10px)`});p.addEventListener('pointerleave',()=>p.style.transform='')})}
-
-/* process */
-const pipe=[
-["Story and screenplay","Mythological, historical, social and contemporary stories written for emotion, humour and connection."],
-["Look development","Reference sheets and storyboards for each shot, in photoreal fantasy or painterly 2.5D."],
-["Generation","The right video model for each shot, chosen from hands-on research across the field."],
-["3D with Blender and AI","Characters, models and locations built with AI-assisted Blender workflows."],
-["ComfyUI into Nuke","Node-based AI pipelines integrated with Nuke for compositing and finishing."],
-["Motion transfer and backgrounds","Performances moved onto new characters, and backgrounds replaced without changing lighting or expressions."]
-];
-$('pipe').innerHTML=pipe.map(p=>`<div class="step"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
-const fill=$('fill'),ln=$('line');
-const prog=()=>{const r=ln.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));fill.style.height=(p*(r.height-16))+'px'};
-addEventListener('scroll',()=>requestAnimationFrame(prog),{passive:true});prog();
-
-/* cursor ring */
-const ring=$('ring');
-if(!reduce&&matchMedia('(pointer:fine)').matches){
-addEventListener('pointermove',e=>{ring.style.opacity=1;ring.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
-document.addEventListener('pointerover',e=>ring.classList.toggle('big',!!e.target.closest('a,button,.slide,.poster')));
-document.addEventListener('pointerleave',()=>ring.style.opacity=0);
-}
-
-/* copy */
-document.querySelectorAll('.way button').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select and copy above'}setTimeout(()=>b.textContent=t,1800)}));
+document.getElementById('dev').innerHTML=dev.map(d=>`<details class="c"><summary><div class="thumb" style="background:linear-gradient(135deg,${d[4]},${d[5]})"></div><small>${d[1]}</small><h3>${d[0]}</h3><p class="one">${d[2]}</p></summary><div class="more"><p>${d[3]}</p><div class="proof"><b>Proofs</b>Posters, teasers and links to add</div></div></details>`).join('');
+document.querySelectorAll('.way button').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent=t,1600)}));
 }
 </script>
 </body>
