@@ -129,9 +129,10 @@ button.slot{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .thumb button.play{border:0;background:none;cursor:pointer;padding:0;width:100%}
 #vb{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:16px;background:rgba(6,4,6,.92)}
 #vb[hidden]{display:none}
-#vb .fr{position:relative;width:min(100%,calc(80vh*16/9));aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid rgba(217,180,90,.4)}
+#vb>div{width:min(100%,calc((100vh - 120px)*16/9));min-width:0}
+#vb .fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid rgba(217,180,90,.4)}
 #vb iframe,#vb video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-#vb .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;width:min(100%,calc(80vh*16/9));margin-top:10px;color:#e9dcc0;font-size:14px}
+#vb .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;margin-top:10px;color:#e9dcc0;font-size:14px}
 #vb .x{flex:none;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;cursor:pointer}
 #vb .alt{color:#b8ab95;font-size:13px}
 #vb .alt a{color:var(--gold)}
@@ -142,6 +143,17 @@ button.slot{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .vis{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-size:clamp(18px,2vw,22px);margin-top:12px}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,110px),1fr));gap:8px;margin:10px 0}.bgs figure{margin:0}.bgs video{cursor:zoom-in;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid rgba(224,178,90,.35);background:#000}.bgs figcaption{font-size:12px;color:var(--mute);margin-top:3px}.bgnote{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.bgs video{animation:none}}
+#vb .vbtns{display:flex;gap:8px;flex:none}
+#vb .vbtns button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;cursor:pointer;line-height:1}
+#vb .vbtns button:hover{background:var(--gold);color:#140a0e}
+#vb .vbtns button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#vb.mini{inset:auto 16px 16px auto;width:min(380px,calc(100% - 32px));padding:0;background:transparent;display:block}
+#vb.mini>div{width:100%;background:#0d0508;border:1px solid rgba(217,180,90,.45);border-radius:12px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#vb.mini .fr{border-radius:8px}
+#vb.mini .bar{margin-top:6px;font-size:13px}
+#vb.mini .alt{display:none}
+#vb.mini .vbtns button{min-width:36px;min-height:36px;font-size:15px}
+#vb .fr:fullscreen{border-radius:0;border:0;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -308,7 +320,7 @@ const dev=[
 document.querySelectorAll('.way button').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent=t,1600)}));
 }
 </script>
-<div id="vb" hidden role="dialog" aria-modal="true" aria-label="Video player"><div><div class="fr"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video"></iframe><video controls playsinline preload="metadata"></video><div class="msg" hidden></div></div><div class="bar"><span><b class="t"></b><br><span class="alt"></span></span><button type="button" class="x" aria-label="Close video">✕</button></div></div></div>
+<div id="vb" hidden role="dialog" aria-modal="true" aria-label="Video player"><div><div class="fr"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video"></iframe><video controls playsinline preload="metadata"></video><div class="msg" hidden></div></div><div class="bar"><span><b class="t"></b><br><span class="alt"></span></span><span class="vbtns"><button type="button" class="vb-min" aria-label="Minimise video" title="Minimise">–</button><button type="button" class="vb-fs" aria-label="Fullscreen" title="Fullscreen">⛶</button><button type="button" class="x" aria-label="Close video" title="Close">✕</button></span></div></div></div>
 <script>
 {
 const vb=document.getElementById('vb'),ifr=vb.querySelector('iframe'),vid=vb.querySelector('video'),t=vb.querySelector('.t'),alt=vb.querySelector('.alt'),msg=vb.querySelector('.msg');
@@ -429,5 +441,14 @@ dl.addEventListener('click',()=>{try{const u=URL.createObjectURL(new Blob([html(
 }
 </script>
 
+<script>
+{
+const vb=document.getElementById('vb'),fr=vb.querySelector('.fr'),mn=vb.querySelector('.vb-min'),fs=vb.querySelector('.vb-fs');
+const setMini=v=>{vb.classList.toggle('mini',v);vb.setAttribute('aria-modal',v?'false':'true');mn.textContent=v?'□':'–';mn.setAttribute('aria-label',v?'Restore video':'Minimise video');mn.title=v?'Restore':'Minimise';document.documentElement.style.overflow=v||vb.hidden?'':'hidden'};
+mn.addEventListener('click',e=>{e.stopPropagation();setMini(!vb.classList.contains('mini'))});
+fs.addEventListener('click',async e=>{e.stopPropagation();try{if(document.fullscreenElement){await document.exitFullscreen()}else{setMini(false);await (fr.requestFullscreen?fr.requestFullscreen():(fr.webkitRequestFullscreen&&fr.webkitRequestFullscreen()))}}catch(err){const v=vb.querySelector('video');if(v&&!v.hidden&&v.webkitEnterFullscreen){try{v.webkitEnterFullscreen()}catch(x){}}}});
+new MutationObserver(()=>{if(vb.hidden){vb.classList.remove('mini');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}else if(vb.classList.contains('mini'))setMini(false)}).observe(vb,{attributes:true,attributeFilter:['hidden']});
+}
+</script>
 </body>
 </html>
